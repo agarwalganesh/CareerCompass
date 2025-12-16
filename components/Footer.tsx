@@ -15,10 +15,10 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
   return (
     <footer className="bg-white border-t border-slate-200 pt-16 pb-8 print:hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           
-          {/* --- BRANDING --- */}
-          <div className="col-span-1 lg:col-span-2">
+          {/* --- BRANDING (Takes 2 Columns i.e., 50% width) --- */}
+          <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-2 text-2xl font-extrabold text-primary mb-4">
               <div className="w-8 h-8 bg-primary text-white rounded-lg flex items-center justify-center text-sm">
                 <i className="fas fa-compass"></i>
@@ -34,8 +34,8 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             </div>
           </div>
           
-          {/* --- PRODUCT LINKS (Now Working!) --- */}
-          <div>
+          {/* --- PRODUCT LINKS (Takes 1 Column) --- */}
+          <div className="col-span-1">
             <h4 className="font-bold text-slate-800 mb-6 uppercase text-xs tracking-widest border-b border-slate-100 pb-2 inline-block">Product</h4>
             <ul className="space-y-4 text-sm text-slate-500 font-medium">
               <li>
@@ -61,8 +61,8 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             </ul>
           </div>
 
-          {/* --- RESOURCES LINKS (Real External Links) --- */}
-          <div>
+          {/* --- RESOURCES LINKS (Takes 1 Column) --- */}
+          <div className="col-span-1">
             <h4 className="font-bold text-slate-800 mb-6 uppercase text-xs tracking-widest border-b border-slate-100 pb-2 inline-block">Resources</h4>
             <ul className="space-y-4 text-sm text-slate-500 font-medium">
               <li>

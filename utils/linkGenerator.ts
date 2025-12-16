@@ -1,65 +1,54 @@
 export const generateSmartLink = (platform: string, title: string, company: string): string => {
-  // Combine Company + Title for highly specific search results
-  const exactQuery = encodeURIComponent(`${company} ${title}`.trim());
-  const simpleQuery = encodeURIComponent(title.trim());
+  // 1. Query ko saaf karo (zyada lamba na ho)
+  const safeTitle = title.split('(')[0].trim(); // Brackets hata do
+  const exactQuery = encodeURIComponent(`${company} ${safeTitle}`.trim());
+  const simpleQuery = encodeURIComponent(safeTitle.trim());
 
-  switch (platform.toLowerCase()) {
-    // --- 🟢 INTERNSHIPS & JOBS ---
-    case 'internshala':
-      return `https://internshala.com/internships/keywords-${exactQuery}`;
+  // Platform ka naam chhota kar lo check karne ke liye
+  const p = platform.toLowerCase();
 
-    case 'naukri':
-    case 'naukri.com':
-      return `https://www.naukri.com/${exactQuery.replace(/%20/g, '-')}-jobs?k=${exactQuery}`;
-
-    case 'linkedin':
-      return `https://www.linkedin.com/jobs/search/?keywords=${exactQuery}`;
-
-    case 'foundit':
-    case 'monster':
-      return `https://www.foundit.in/srp/results?query=${exactQuery}`;
-
-    case 'freshersworld':
-       return `https://www.freshersworld.com/jobs/job-search/keyword-${exactQuery.replace(/%20/g, '-')}`;
-
-    // --- 🟠 STARTUPS ---
-    case 'instahyre':
-      return `https://www.instahyre.com/search-jobs/?query=${exactQuery}`;
-
-    case 'wellfound':
-    case 'angellist':
-      return `https://wellfound.com/jobs?q=${exactQuery}`;
-      
-    case 'cutshort':
-       return `https://cutshort.io/jobs?q=${exactQuery}`;
-
-    // --- 🟣 HACKATHONS & CODING ---
-    case 'unstop':
-      return `https://unstop.com/search?q=${exactQuery}&menu=opportunities`;
-
-    case 'geeksforgeeks':
-    case 'gfg':
-      return `https://www.geeksforgeeks.org/search?q=${exactQuery}`;
-
-    case 'hackerrank':
-       return `https://www.hackerrank.com/jobs/search?q=${exactQuery}`;
-
-    case 'devfolio':
-       return `https://www.google.com/search?q=site:devfolio.co/hackathons+${simpleQuery}`;
-
-    // --- 🔵 LEARNING & GOVT ---
-    case 'nptel':
-    case 'swayam':
-        return `https://swayam.gov.in/explorer?searchText=${simpleQuery}`;
-
-    case 'google books':
-      return `https://www.google.com/search?tbm=bks&q=${simpleQuery}`;
-
-    case 'google scholar':
-      return `https://scholar.google.com/scholar?q=${simpleQuery}`;
-
-    // --- DEFAULT FALLBACK ---
-    default:
-      return `https://www.google.com/search?q=site:${platform}.com+${exactQuery}+apply`;
+  // --- 🟢 DIRECT LINKS (Jo pakka chalte hain) ---
+  if (p.includes('linkedin')) {
+    return `https://www.linkedin.com/jobs/search/?keywords=${exactQuery}`;
   }
+  
+  if (p.includes('google scholar')) {
+    return `https://scholar.google.com/scholar?q=${simpleQuery}`;
+  }
+
+  if (p.includes('google books')) {
+    return `https://www.google.com/search?tbm=bks&q=${simpleQuery}`;
+  }
+
+  if (p.includes('unstop')) {
+     return `https://unstop.com/search?q=${exactQuery}&menu=opportunities`;
+  }
+
+  if (p.includes('internshala')) {
+     // Internshala ka keyword search
+     return `https://internshala.com/internships/keywords-${exactQuery}`;
+  }
+
+  if (p.includes('ycombinator') || p.includes('wellfound')) {
+      return `https://www.ycombinator.com/jobs?q=${exactQuery}`;
+  }
+
+  // --- 🟡 GOOGLE MAGIC LINKS (Jo kabhi fail nahi honge) ---
+  // Naukri, Monster, aur baaki complex sites ke liye Google Search use karo.
+  // Ye user ko seedha Google Result pe le jayega jahan pehli link sahi hogi.
+  
+  if (p.includes('naukri')) {
+    return `https://www.google.com/search?q=site:naukri.com+"${company}"+"${safeTitle}"`;
+  }
+
+  if (p.includes('geeksforgeeks') || p.includes('gfg')) {
+    return `https://www.google.com/search?q=site:geeksforgeeks.org+${simpleQuery}`;
+  }
+
+  if (p.includes('devfolio')) {
+     return `https://www.google.com/search?q=site:devfolio.co+"${safeTitle}"`;
+  }
+
+  // --- 🔴 DEFAULT FALLBACK (Agar kuch samajh na aaye) ---
+  return `https://www.google.com/search?q=${platform}+${exactQuery}+apply`;
 };
